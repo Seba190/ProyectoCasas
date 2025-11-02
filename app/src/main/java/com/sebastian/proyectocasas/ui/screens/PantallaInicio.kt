@@ -30,6 +30,9 @@ fun PantallaInicio(navController: NavController) {
             Text("Ver galería") }
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = {navController.navigate("info")}) { Text("Sobre la app")}
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = {navController.navigate("formulario")}) { Text("Registrar nueva casa")}
+
     }
 
 

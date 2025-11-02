@@ -27,8 +27,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.sebastian.proyectocasas.data.RepositorioCasas
 import kotlin.random.Random
+import com.sebastian.proyectocasas.R
 
 @Composable
 fun PantallaDetalleCasa(navController: NavController, id: Int){
@@ -52,11 +54,20 @@ fun PantallaDetalleCasa(navController: NavController, id: Int){
         Box(modifier = Modifier.fillMaxWidth().height(300.dp).pointerInput(Unit) {
             detectTransformGestures { _, pan, zoom, rotacionDelta -> offset += pan }
         }, contentAlignment = Alignment.Center) {
+            if(casa.imagenUri!=null){
             Image(
-                painter = painterResource(id = casa.imagenId),
+                painter = rememberAsyncImagePainter(casa.imagenUri),
+               // painter = painterResource(id = casa.imagenId),
                 contentDescription = casa.nombre,
                 modifier = Modifier.graphicsLayer(translationY = offset.y, translationX = offset.x)
-            )
+            )}else{
+                Image(
+                    //painter = rememberAsyncImagePainter(casa.imagenUri),
+                    painter = painterResource(id = casa.imagenId ?: R.drawable.casa1),
+                    contentDescription = casa.nombre,
+                    modifier = Modifier.graphicsLayer(translationY = offset.y, translationX = offset.x)
+                )
+            }
          }
         Spacer(modifier = Modifier.height(16.dp))
         Text(casa.descripcion)

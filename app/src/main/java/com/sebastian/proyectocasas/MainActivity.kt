@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.sebastian.proyectocasas.ui.screens.PantallaDetalleCasa
+import com.sebastian.proyectocasas.ui.screens.PantallaFormulario
 import com.sebastian.proyectocasas.ui.screens.PantallaGaleria
 import com.sebastian.proyectocasas.ui.screens.PantallaInfo
 import com.sebastian.proyectocasas.ui.screens.PantallaInicio
@@ -44,6 +45,9 @@ fun CasasApp() {
         }
         composable("galeria") {
             PantallaGaleria(navController)
+        }
+        composable("formulario"){
+            PantallaFormulario(navController)
         }
         composable("detalle/{id}", arguments = listOf(navArgument("id") {
             type = NavType.IntType

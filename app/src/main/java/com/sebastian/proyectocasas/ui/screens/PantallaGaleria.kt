@@ -20,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.sebastian.proyectocasas.data.RepositorioCasas
+import com.sebastian.proyectocasas.R
 
 @Composable
 fun PantallaGaleria(navController: NavController){
@@ -38,11 +40,20 @@ fun PantallaGaleria(navController: NavController){
                     .clickable{navController.navigate("detalle/${casa.id}")}
             ) {
                 Row(modifier = Modifier.padding(8.dp)) {
+                    if(casa.imagenUri!=null){
                     Image(
-                        painter = painterResource(id = casa.imagenId),
+                       // painter = painterResource(id = casa.imagenId),
+                        painter = rememberAsyncImagePainter(casa.imagenUri),
                         contentDescription = casa.nombre,
                         modifier = Modifier.size(80.dp)
-                    )
+                    )} else{
+                        Image(
+                             painter = painterResource(id = casa.imagenId ?: R.drawable.casa1),
+                            //painter = rememberAsyncImagePainter(casa.imagenUri),
+                            contentDescription = casa.nombre,
+                            modifier = Modifier.size(80.dp)
+                        )
+                    }
                     Spacer(modifier = Modifier.padding(16.dp))
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(casa.nombre, style = MaterialTheme.typography.titleMedium)
